@@ -1,0 +1,276 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #fce4ec 50%, #f8bbd9 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Initial Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffeef8 0%, #fce4ec 50%, #f8bbd9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;
+    backdrop-filter: blur(2px);
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 2rem;
+    max-width: 90%;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #e91e63;
+    margin-bottom: 0.5rem;
+}
+
+.name-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #ad1457;
+    margin-bottom: 2rem;
+}
+
+.tap-prompt {
+    font-size: 1.1rem;
+    color: #c2185b;
+    font-weight: 300;
+}
+
+/* Jumpscare Overlay */
+.jumpscare-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: jumpscareFlash 0.1s ease-in-out;
+}
+
+@keyframes jumpscareFlash {
+    0% { background: #fff; filter: blur(0px); }
+    50% { background: #000; filter: blur(1px); }
+    100% { background: #000; filter: blur(0px); }
+}
+
+.jumpscare-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: jumpscareShake 0.1s ease-in-out infinite;
+    filter: blur(0px);
+    transition: filter 0.3s ease-in-out;
+}
+
+@keyframes jumpscareShake {
+    0%, 100% { transform: translateX(0) translateY(0) scale(1); }
+    25% { transform: translateX(-2px) translateY(-1px) scale(1.02); }
+    50% { transform: translateX(2px) translateY(1px) scale(1.01); }
+    75% { transform: translateX(-1px) translateY(-2px) scale(1.02); }
+}
+
+/* Main Content */
+.main-content {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.main-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    background-size: cover;
+    background-position: center;
+    filter: blur(15px) brightness(0.2) contrast(0.7) saturate(0.8);
+    z-index: -2;
+}
+
+.main-content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    z-index: -1;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+}
+
+.greeting-section {
+    background: rgba(255, 255, 255, 0.26);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.birthday-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #e91e63;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.message-content {
+    margin-bottom: 2rem;
+}
+
+.birthday-message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #6a1b9a;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.signature {
+    font-style: italic;
+    font-weight: 400;
+    color: #ad1457;
+    font-size: 1rem;
+}
+
+/* Decorative Elements */
+.decorative-elements {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.heart, .sparkle {
+    font-size: 1.5rem;
+    opacity: 1;
+}
+
+
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .main-title {
+        font-size: 3.5rem;
+    }
+    
+    .name-title {
+        font-size: 2.8rem;
+    }
+    
+    .birthday-title {
+        font-size: 2.8rem;
+    }
+    
+    .birthday-message {
+        font-size: 1.2rem;
+    }
+    
+    .greeting-section {
+        padding: 4rem 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-title {
+        font-size: 4rem;
+    }
+    
+    .name-title {
+        font-size: 3.2rem;
+    }
+    
+    .birthday-title {
+        font-size: 3.2rem;
+    }
+    
+    .birthday-message {
+        font-size: 1.3rem;
+    }
+    
+    .greeting-section {
+        padding: 5rem 4rem;
+    }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .name-title {
+        font-size: 1.6rem;
+    }
+    
+    .birthday-title {
+        font-size: 1.8rem;
+    }
+    
+    .birthday-message {
+        font-size: 1rem;
+    }
+    
+    .greeting-section {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+    }
+    
+    .overlay-content {
+        padding: 1rem;
+    }
+} 
